@@ -3,10 +3,15 @@ terraform {
   required_version = ">= 1.5.0"
 }
 
-resource "terraform_data" "app" {
-  input = "Cloudflare-CICD-Demo"
+variable "app_name" {
+  type    = string
+  default = "Cloudflare-DevOps-App"
 }
 
-output "app_name" {
-  value = terraform_data.app.output
+resource "terraform_data" "application" {
+  input = var.app_name
+}
+
+output "application_name" {
+  value = terraform_data.application.output
 }
